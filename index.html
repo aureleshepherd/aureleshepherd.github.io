@@ -1,0 +1,4366 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aure Le Shepherd FCI — Domowa Hodowla Owczarków Australijskich (Aussie)</title>
+  <meta name="description"
+    content="Aure Le Shepherd FCI — profesjonalna domowa hodowla psów rasy Owczarek Australijski (typ amerykański) w Warszawie / woj. mazowieckie. ZKwP i FCI. Poznaj naszych rodziców, rodowody i przebadane genetycznie szczenięta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-bright: #FFDF73;
+      --gold-dark: #997A15;
+      --cream: #FAF6EF;
+      --dark: #0B0D11;
+      --dark-card: #14171E;
+      --dark-surface: #1B1F28;
+      --border-subtle: rgba(212, 175, 55, 0.15);
+      --border-highlight: rgba(212, 175, 55, 0.45);
+      --text: #F3EFEA;
+      --text-muted: #9BA3AF;
+      --accent-green: #34D399;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --section-pad: clamp(70px, 8vw, 120px);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: #000;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2A2E39;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-dark);
+    }
+
+    /* ===== PRELOADER ===== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-paw {
+      width: 64px;
+      height: 64px;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    .loader-paw svg {
+      fill: var(--gold);
+      filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.6));
+    }
+
+    .loader-text {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 4px;
+      font-size: 13px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(0.95);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: rgba(11, 13, 17, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 6px clamp(16px, 4vw, 60px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .top-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar-item svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold);
+    }
+
+    .top-bar-item a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .top-bar-item a:hover {
+      color: var(--gold);
+    }
+
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-badge-fci {
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold);
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 clamp(20px, 4vw, 60px);
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11, 13, 17, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      height: 64px;
+      background: rgba(11, 13, 17, 0.98);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .nav-brand-logo svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--gold);
+    }
+
+    .nav-brand-text {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 1.8vw, 22px);
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .nav-brand-text span {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(12px, 1.8vw, 28px);
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(20, 23, 30, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      line-height: 1;
+    }
+
+    .lang-btn:hover {
+      color: var(--gold-light);
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: var(--gold);
+      color: #000;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.3s ease;
+      display: block;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 60px 20px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      filter: brightness(0.32) contrast(1.1);
+      transform: scale(1.02);
+      transition: transform 12s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .hero:hover .hero-bg img {
+      transform: scale(1.06);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 40%, rgba(11, 13, 17, 0.2) 0%, rgba(11, 13, 17, 0.75) 60%, rgba(11, 13, 17, 1) 100%),
+        linear-gradient(180deg, rgba(11, 13, 17, 0.4) 0%, transparent 40%, rgba(11, 13, 17, 0.95) 90%, #0B0D11 100%);
+    }
+
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+      }
+
+      15% {
+        opacity: 0.7;
+      }
+
+      85% {
+        opacity: 0.3;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-10vh) scale(1.2);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 980px;
+      padding: 0 clamp(16px, 4vw, 40px);
+    }
+
+    .hero-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 24px;
+      border: 1px solid var(--border-highlight);
+      border-radius: 50px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+      background: rgba(212, 175, 55, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-badge-pill svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(38px, 6.5vw, 84px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--cream);
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(17px, 2.2vw, 26px);
+      color: var(--gold-light);
+      font-weight: 400;
+      margin-bottom: 18px;
+      letter-spacing: 1.5px;
+    }
+
+    .hero-desc {
+      font-size: clamp(14px, 1.2vw, 17px);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all 0.35s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #B89025 100%);
+      color: #0B0D11;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(11, 13, 17, 0.6);
+      color: var(--gold-light);
+      border: 1px solid var(--border-highlight);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold);
+      color: #FFF;
+      transform: translateY(-3px);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #FFF;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background: #20BA5A;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+    }
+
+    .hero-stats-bar {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 24px 32px;
+      background: rgba(20, 23, 30, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(15px);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-stat-box {
+      text-align: center;
+    }
+
+    .hero-stat-val {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(22px, 2.5vw, 32px);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero-stat-lbl {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: var(--section-pad) clamp(20px, 5vw, 80px);
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(40px, 6vw, 70px);
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(30px, 4vw, 50px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .section-desc {
+      font-size: clamp(14px, 1.2vw, 17px);
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .divider-gold {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    #about {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 90px);
+      align-items: center;
+    }
+
+    .about-visuals {
+      position: relative;
+    }
+
+    .about-image-stack {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+
+    .about-img-main {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 3/4;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .about-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .about-img-secondary {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 3/4;
+      margin-top: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .about-img-secondary img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .about-img-main:hover img,
+    .about-img-secondary:hover img {
+      transform: scale(1.06);
+    }
+
+    .about-floating-card {
+      position: absolute;
+      bottom: -20px;
+      left: 10%;
+      background: rgba(20, 23, 30, 0.95);
+      border: 1px solid var(--border-highlight);
+      border-radius: var(--radius-sm);
+      padding: 18px 24px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .about-floating-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-floating-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold);
+    }
+
+    .about-floating-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--gold-light);
+    }
+
+    .about-floating-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .about-body h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(24px, 2.5vw, 36px);
+      color: var(--cream);
+      margin-bottom: 20px;
+      line-height: 1.25;
+    }
+
+    .about-body p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .about-body p strong {
+      color: var(--text);
+    }
+
+    .about-features-list {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .feature-icon-bullet {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .feature-icon-bullet svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--gold);
+      stroke-width: 3;
+    }
+
+    .feature-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .feature-text span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ===== PARENTS (PSY HODOWLANE) ===== */
+    #dogs {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .parents-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .parent-filter-btn {
+      padding: 10px 24px;
+      background: var(--dark-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .parent-filter-btn.active,
+    .parent-filter-btn:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .parents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .parent-card {
+      background: var(--dark-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .parent-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-highlight);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.15);
+    }
+
+    .parent-card.hidden {
+      display: none;
+    }
+
+    .parent-img-box {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .parent-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .parent-card:hover .parent-img-box img {
+      transform: scale(1.08);
+    }
+
+    .parent-photos-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: rgba(11, 13, 17, 0.85);
+      border: 1px solid var(--border-highlight);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+
+    .parent-photos-badge svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--gold);
+    }
+
+    .parent-img-box:hover .parent-photos-badge {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .parent-img-box:hover .parent-photos-badge svg {
+      stroke: #000;
+    }
+
+    .parent-view-icon {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(11, 13, 17, 0.85);
+      border: 1px solid var(--border-highlight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.3s ease;
+    }
+
+    .parent-img-box:hover .parent-view-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .parent-view-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--gold);
+    }
+
+    .parent-role-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 6px 14px;
+      background: rgba(11, 13, 17, 0.85);
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      backdrop-filter: blur(8px);
+    }
+
+    .parent-award-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 12px;
+      background: rgba(212, 175, 55, 0.92);
+      color: #000;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .parent-info {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .parent-name {
+      font-family: 'Cinzel', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .parent-color {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    /* Pedigree box inside parent */
+    .parent-pedigree-box {
+      background: rgba(27, 31, 40, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .parent-pedigree-title {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .parent-pedigree-title svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--gold);
+    }
+
+    .pedigree-line {
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    .pedigree-line strong {
+      color: var(--text);
+    }
+
+    /* Health tests grid */
+    .parent-tests {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: auto;
+      margin-bottom: 20px;
+    }
+
+    .test-pill {
+      background: rgba(27, 31, 40, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .test-pill-label {
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .test-pill-val {
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-top: 2px;
+    }
+
+    .btn-view-poster-link {
+      width: 100%;
+      padding: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-highlight);
+      border-radius: 6px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-view-poster-link:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* ===== POSTERS SECTION (LITTERS & PEDIGREES) ===== */
+    #posters {
+      background: linear-gradient(180deg, rgba(20, 23, 30, 0.5) 0%, rgba(11, 13, 17, 0.95) 100%);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .posters-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .posters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .poster-card {
+      background: var(--dark-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.4s ease;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .poster-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--gold);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.25);
+    }
+
+    .poster-img-wrap {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+
+    .poster-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .poster-card:hover .poster-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(11, 13, 17, 0.95) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .poster-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--gold);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 3px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .poster-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--cream);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .poster-meta {
+      font-size: 12px;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    .poster-zoom-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--gold);
+      margin-top: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .poster-zoom-hint svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold);
+    }
+
+    /* ===== PUPPIES GALLERY SECTION ===== */
+    #puppies {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .gallery-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-filter-btn {
+      padding: 10px 24px;
+      background: var(--dark-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-filter-btn.active,
+    .gallery-filter-btn:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .puppy-masonry {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .puppy-card {
+      background: var(--dark-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .puppy-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-highlight);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .puppy-card.hidden {
+      display: none;
+    }
+
+    .puppy-thumb {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .puppy-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .puppy-card:hover .puppy-thumb img {
+      transform: scale(1.08);
+    }
+
+    .puppy-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      background: rgba(11, 13, 17, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .puppy-view-icon {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(11, 13, 17, 0.8);
+      border: 1px solid var(--border-highlight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+    }
+
+    .puppy-card:hover .puppy-view-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .puppy-view-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--gold);
+    }
+
+    .puppy-meta {
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .puppy-title {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .puppy-color-desc {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .btn-inquire-quick {
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-highlight);
+      color: var(--gold-light);
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.25s;
+    }
+
+    .btn-inquire-quick:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    /* ===== BREED INFO ===== */
+    #breed {
+      background: var(--dark-card);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .breed-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .breed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .breed-box {
+      background: var(--dark-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      transition: all 0.35s ease;
+    }
+
+    .breed-box:hover {
+      border-color: var(--border-highlight);
+      transform: translateY(-5px);
+    }
+
+    .breed-box-num {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      color: rgba(212, 175, 55, 0.4);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .breed-box h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .breed-box p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    /* ===== HEALTH SECTION ===== */
+    #health {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .health-grid-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: center;
+    }
+
+    .health-content h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(26px, 3vw, 40px);
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+
+    .health-content p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .health-tests-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+    }
+
+    .health-row {
+      background: var(--dark-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+
+    .health-row:hover {
+      transform: translateX(6px);
+      border-color: var(--gold);
+    }
+
+    .health-cell {
+      padding: 16px 20px;
+      font-size: 13px;
+    }
+
+    .health-cell-title {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .health-cell-desc {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .health-cell-status {
+      text-align: right;
+      font-weight: 700;
+      color: var(--accent-green);
+      white-space: nowrap;
+    }
+
+    .health-card-banner {
+      background: linear-gradient(145deg, #181D26 0%, #101319 100%);
+      border: 1px solid var(--border-highlight);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .health-card-badge-circle {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.1);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .health-card-badge-circle svg {
+      width: 40px;
+      height: 40px;
+      stroke: var(--gold);
+    }
+
+    .health-card-banner h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .health-card-banner p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .health-cert-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .health-tag {
+      padding: 6px 14px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+
+    /* ===== WHAT WE OFFER ===== */
+    #offer {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .offer-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .offer-card {
+      background: var(--dark-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 36px 24px;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+
+    .offer-card:hover {
+      border-color: var(--border-highlight);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .offer-icon-wrap {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .offer-icon-wrap svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--gold);
+    }
+
+    .offer-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .offer-card p {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    /* ===== FAQ ===== */
+    #faq {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--dark-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .faq-item.active {
+      border-color: var(--border-highlight);
+    }
+
+    .faq-question {
+      padding: 22px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-question h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--gold);
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+      background: var(--gold);
+    }
+
+    .faq-item.active .faq-icon svg {
+      stroke: #000;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 28px;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 0 28px 24px;
+    }
+
+    .faq-answer p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    /* ===== CONTACT & APPLICATION ===== */
+    #contact {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 380px) 1fr;
+      gap: clamp(30px, 4vw, 50px);
+      align-items: start;
+    }
+
+    .contact-info-panel {
+      background: var(--dark-card);
+      border-radius: var(--radius-md);
+      padding: 36px 30px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .contact-info-panel h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .contact-info-panel>p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .contact-items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .contact-row-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-circle-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-circle-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: var(--gold);
+      fill: none;
+    }
+
+    .contact-row-details .label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .contact-row-details .val {
+      font-size: 15px;
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .contact-row-details .val a {
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-row-details .val a:hover {
+      color: var(--gold);
+    }
+
+    .direct-contact-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== APPLICATION EMBED ===== */
+    .application-embed-wrapper {
+      background: var(--dark-card);
+      border-radius: var(--radius-md);
+      padding: clamp(22px, 3vw, 36px);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .application-embed-wrapper.highlight-glow {
+      border-color: var(--gold);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.35);
+    }
+
+    .application-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .application-title-box {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .application-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .application-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 2.2vw, 26px);
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .application-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .app-external-btn {
+      padding: 9px 18px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      border-radius: 8px;
+    }
+
+    .application-iframe-card {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .application-iframe-card iframe {
+      display: block;
+      width: 100%;
+      min-height: 850px;
+      height: 880px;
+      border: none;
+      background: #ffffff;
+    }
+
+    .application-footer-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    .application-footer-note svg {
+      flex-shrink: 0;
+      stroke: var(--gold);
+    }
+
+    .application-footer-note a {
+      color: var(--gold-light);
+      text-decoration: underline;
+    }
+
+    .application-footer-note a:hover {
+      color: var(--gold);
+    }
+
+    /* ===== FAB ===== */
+    .fab-contact {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fab-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+      position: relative;
+    }
+
+    .fab-btn:hover {
+      transform: scale(1.15) translateY(-3px);
+    }
+
+    .fab-whatsapp {
+      background: #25D366;
+    }
+
+    .fab-whatsapp svg {
+      width: 28px;
+      height: 28px;
+      fill: #FFF;
+    }
+
+    .fab-phone {
+      background: var(--gold);
+    }
+
+    .fab-phone svg {
+      width: 22px;
+      height: 22px;
+      fill: #000;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #080A0D;
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px clamp(20px, 5vw, 80px) 30px;
+    }
+
+    .footer-top {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .footer-col p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ===== LIGHTBOX MODAL ===== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      background: rgba(8, 10, 14, 0.96);
+      backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      padding: 24px;
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content-box {
+      position: relative;
+      max-width: 94vw;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-img-stage {
+      max-width: 92vw;
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .lightbox-modal.zoomed .lightbox-img-stage {
+      overflow: auto;
+      align-items: flex-start;
+      justify-content: flex-start;
+      max-width: 94vw;
+      max-height: 80vh;
+    }
+
+    .lightbox-img-el {
+      max-width: 92vw;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+      cursor: zoom-in;
+      display: block;
+      margin: auto;
+    }
+
+    .lightbox-modal.zoomed .lightbox-img-el {
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+      cursor: zoom-out;
+    }
+
+    .lightbox-caption-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-caption {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .lightbox-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 10px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+    }
+
+    .lightbox-counter:empty {
+      display: none;
+    }
+
+    .lightbox-thumbs {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      max-width: 90vw;
+      overflow-x: auto;
+      padding: 4px;
+      justify-content: center;
+    }
+
+    .lightbox-thumbs:empty {
+      display: none;
+    }
+
+    .lightbox-thumb-btn {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid transparent;
+      background: var(--dark-card);
+      cursor: pointer;
+      opacity: 0.55;
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-thumb-btn:hover {
+      opacity: 0.9;
+    }
+
+    .lightbox-thumb-btn.active {
+      opacity: 1;
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+    }
+
+    .lightbox-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-btn-close {
+      position: absolute;
+      top: -42px;
+      right: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 2;
+    }
+
+    .lightbox-btn-close svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--gold);
+    }
+
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(20, 23, 30, 0.9);
+      border: 1px solid var(--border-highlight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .lightbox-arrow:hover {
+      background: var(--gold);
+    }
+
+    .lightbox-arrow:hover svg {
+      stroke: #000;
+    }
+
+    .lightbox-arrow svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold);
+    }
+
+    .lightbox-prev-btn {
+      left: -70px;
+    }
+
+    .lightbox-next-btn {
+      right: -70px;
+    }
+
+
+
+    /* ===== REVEAL ===== */
+    .reveal-elem {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal-elem.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visuals {
+        max-width: 500px;
+        margin: 0 auto 30px;
+      }
+
+      .posters-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .breed-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .health-grid-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .offer-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .lightbox-prev-btn {
+        left: 10px;
+      }
+
+      .lightbox-next-btn {
+        right: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: rgba(11, 13, 17, 0.98);
+        flex-direction: column;
+        padding: 30px;
+        gap: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero-stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .offer-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .parents-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .puppy-masonry {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .fab-contact {
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .puppy-masonry {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="loader-paw">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="22" cy="12" rx="7" ry="9" />
+        <ellipse cx="42" cy="12" rx="7" ry="9" />
+        <ellipse cx="10" cy="28" rx="6" ry="8" transform="rotate(-15 10 28)" />
+        <ellipse cx="54" cy="28" rx="6" ry="8" transform="rotate(15 54 28)" />
+        <path d="M32 28c-12 0-18 8-18 16s6 14 18 14 18-6 18-14-6-16-18-16z" />
+      </svg>
+    </div>
+    <div class="loader-text">Aure Le Shepherd FCI</div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+      <span>Warszawa i okolice, woj. mazowieckie</span>
+    </div>
+    <div class="top-badges">
+      <span class="top-badge-fci">FCI 95/2022</span>
+      <span class="top-badge-fci">ZKwP 5608/A</span>
+      <div class="top-bar-item" style="margin-left: 10px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <a href="tel:+48694620775">+48 694 620 775</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-logo">
+        <svg viewBox="0 0 64 64">
+          <path d="M32 28c-12 0-18 8-18 16s6 14 18 14 18-6 18-14-6-16-18-16z" />
+          <ellipse cx="22" cy="12" rx="7" ry="9" />
+          <ellipse cx="42" cy="12" rx="7" ry="9" />
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        Aure Le Shepherd
+        <span>Hodowla FCI • ZKwP</span>
+      </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#about">O hodowli</a>
+      <a href="#dogs">Nasze psy</a>
+      <a href="#posters">Mioty &amp; Rodowody</a>
+      <a href="#puppies">Szczenięta</a>
+      <a href="#health">Badania DNA</a>
+      <a href="#breed">O rasie</a>
+      <a href="#offer">Wyprawka</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Ankieta &amp; Kontakt</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="lang-switcher" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="pl">PL</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="uk">UA</button>
+      </div>
+      <a href="#puppies" class="nav-cta">
+        <span>Zobacz szczenięta</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu mobilne">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <img src="pictures/posters/ODYSSEUS_LELYA.jpg" alt="Aure Le Shepherd Owczarki Australijskie">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge-pill">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+        ZKwP Oddział Warszawa • FCI 95/2022
+      </div>
+      <h1 class="hero-title">
+        Aure Le<br><em>Shepherd</em>
+      </h1>
+      <p class="hero-subtitle">Domowa Hodowla Owczarków Australijskich Typu Amerykańskiego</p>
+      <p class="hero-desc">
+        Pasja, miłość i profesjonalizm. Hodujemy zdrowe, zrównoważone owczarki australijskie o wybitnych rodowodach
+        międzynarodowych i kompleksowych badaniach genetycznych.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#dogs" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="10 8 16 12 10 16 10 8" />
+          </svg>
+          Poznaj Rodziców (Psy)
+        </a>
+        <a href="#posters" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Mioty &amp; Rodowody
+        </a>
+        <a href="https://wa.me/48694620775" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+
+      <div class="hero-stats-bar">
+        <div class="hero-stat-box">
+          <div class="hero-stat-val">FCI</div>
+          <div class="hero-stat-lbl">95/2022 Rejestracja</div>
+        </div>
+        <div class="hero-stat-box">
+          <div class="hero-stat-val">ZKwP</div>
+          <div class="hero-stat-lbl">Nr 5608/A Warszawa</div>
+        </div>
+        <div class="hero-stat-box">
+          <div class="hero-stat-val">100%</div>
+          <div class="hero-stat-lbl">Czysty panel DNA</div>
+        </div>
+        <div class="hero-stat-box">
+          <div class="hero-stat-val">HD-A</div>
+          <div class="hero-stat-lbl">Stawy wolne od dysplazji</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-layout">
+      <div class="about-visuals reveal-elem">
+        <div class="about-image-stack">
+          <div class="about-img-main"
+            onclick="openLightboxDirect('pictures/puppies/prev_litter/FB_IMG_1794696631478.jpg', 'Aure Le Shepherd FCI — Owczarek Australijski')">
+            <img src="pictures/puppies/prev_litter/FB_IMG_1794696631478.jpg" alt="Aure Le Shepherd Pies">
+          </div>
+          <div class="about-img-secondary"
+            onclick="openLightboxDirect('pictures/puppies/prev_litter/FB_IMG_1794696850550.jpg', 'Owczarek Australijski Blue Merle')">
+            <img src="pictures/puppies/prev_litter/FB_IMG_1794696850550.jpg" alt="Owczarek Australijski Blue Merle">
+          </div>
+        </div>
+        <div class="about-floating-card">
+          <div class="about-floating-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+          <div class="about-floating-text">
+            <strong>Domowa hodowla</strong>
+            <span>Wychowanie z ludźmi i dziećmi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-body reveal-elem">
+        <div class="section-label">O naszej hodowli</div>
+        <h2 class="section-title">Pasja, serce i <span>doskonała genetyka</span></h2>
+        <div class="divider-gold" style="margin-left: 0;"></div>
+        <p>
+          <strong>Aure Le Shepherd FCI</strong> to profesjonalna, domowa hodowla psów rasy <strong>Owczarek Australijski
+            (typ amerykański)</strong>, prowadzona przez Svitlanę i Olega. Jesteśmy zrzeszeni w Związku Kynologicznym w
+          Polsce (ZKwP Oddział Warszawa, nr 5608/A) oraz w Międzynarodowej Federacji Kynologicznej (FCI, nr 95/2022).
+        </p>
+        <p>
+          Naszą misją jest hodowla psów o <strong>wybitnym zdrowiu</strong>, stabilnym, zrównoważonym temperamencie oraz
+          wzorcowej budowie anatomicznej. Nasze stado hodowlane opiera się na wyselekcjonowanych liniach z renomowanych
+          hodowli z Francji, USA, Niemiec i Ukrainy.
+        </p>
+        <p>
+          Szczenięta rodzą się i dorastają bezpośrednio w naszym domu, uczestnicząc w codziennym życiu rodziny.
+          Stosujemy wczesną stymulację neurologiczną oraz bogaty program socjalizacji dźwiękowej i środowiskowej.
+        </p>
+
+        <div class="about-features-list">
+          <div class="about-feature">
+            <div class="feature-icon-bullet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>ZKwP / FCI</strong>
+              <span>Gwarancja 100% czystości rasy</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon-bullet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>Testy DNA &amp; RTG</strong>
+              <span>HD-A/A, ED-0/0, oczy czyste</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon-bullet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>Edukacja &amp; Socjalizacja</strong>
+              <span>Pewne siebie, zrównoważone szczenięta</span>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon-bullet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <div class="feature-text">
+              <strong>Dożywotnie wsparcie</strong>
+              <span>Pomoc hodowcy na każdym etapie</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARENTS / NASZE PSY (BUILT WITH THE OFFICIAL POSTERS DATA) -->
+  <section id="dogs">
+    <div class="section-header reveal-elem">
+      <div class="section-label">Stado Hodowlane • Rodzice</div>
+      <h2 class="section-title">Nasze wspaniałe <span>psy hodowlane</span></h2>
+      <div class="divider-gold"></div>
+      <p class="section-desc">
+        Oficjalne dane ze skojarzeń i rodowodów Aure Le Shepherd FCI. Każdy rodzic posiada udokumentowane pochodzenie
+        wielopokoleniowe oraz pełny profil badań zdrowotnych.
+      </p>
+    </div>
+
+    <!-- Filter Buttons for Parents -->
+    <div class="parents-filter-bar reveal-elem">
+      <button class="parent-filter-btn active" data-parent-filter="all">Wszyscy Rodzice</button>
+      <button class="parent-filter-btn" data-parent-filter="sire">♂ Reproduktory (Ojcowie)</button>
+      <button class="parent-filter-btn" data-parent-filter="dam">♀ Suki Hodowlane (Matki)</button>
+    </div>
+
+    <div class="parents-grid">
+      <!-- 1. NEBESNIY ALJANS ODYSSEUS -->
+      <div class="parent-card reveal-elem" data-parent-type="sire"
+        data-photos='[{"src":"pictures/parents/odysseus/father_1.jpg","title":"Nebesniy Aljans Odysseus — Black Tricolor"},{"src":"pictures/parents/odysseus/father_2.jpg","title":"Nebesniy Aljans Odysseus — Profil"},{"src":"pictures/posters/ODYSSEUS_REYA.jpg","title":"Plakat Rodowodowy: Odysseus × Amber Manor Aureliya"},{"src":"pictures/posters/ODYSSEUS_LELYA.jpg","title":"Plakat Rodowodowy: Odysseus × Yasnaya Lelya"}]'>
+        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
+          <img src="pictures/parents/odysseus/father_1.jpg" alt="Nebesniy Aljans Odysseus">
+          <span class="parent-role-badge">♂ Ojciec / Reproduktor</span>
+          <span class="parent-award-badge">NHAT-EXCELLENT</span>
+          <span class="parent-photos-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            4 zdjęcia
+          </span>
+          <div class="parent-view-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        </div>
+        <div class="parent-info">
+          <h3 class="parent-name">NEBESNIY ALJANS ODYSSEUS</h3>
+          <div class="parent-color">Black Tricolor • Typ Amerykański</div>
+
+          <div class="parent-pedigree-box">
+            <div class="parent-pedigree-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Rodowód FCI (Linie Przodków):
+            </div>
+            <div class="pedigree-line">
+              <strong>Ojciec:</strong> Nebesniy Aljans Double Trouble<br>
+              <span style="font-size: 11px; color: #8892b0;">(Seventy Seven Cheerful Colors Of Life × Nebesniy Aljans
+                Picture Perfect)</span>
+            </div>
+            <div class="pedigree-line" style="margin-top: 6px;">
+              <strong>Matka:</strong> Nebesniy Aljans Nexus Polaris<br>
+              <span style="font-size: 11px; color: #8892b0;">(Aussiepride Fly Me To The Moon × Nebesniy Aljans
+                Tequila)</span>
+            </div>
+          </div>
+
+          <div class="parent-tests">
+            <div class="test-pill">
+              <div class="test-pill-label">Biodra / Łokcie</div>
+              <div class="test-pill-val">HD-A/A • ED-0/0</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Certyfikat Oczu</div>
+              <div class="test-pill-val">Eyes Clear</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">DNA Oczy &amp; Zaćma</div>
+              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Układ Nerwowy</div>
+              <div class="test-pill-val">DM +/+ • NCL +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">MDR1 Wrażliwość</div>
+              <div class="test-pill-val" style="color: #FBBF24;">MDR1 -/- (zbadany)</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Egzamin Pasterski</div>
+              <div class="test-pill-val">NHAT FCI Excellent</div>
+            </div>
+          </div>
+
+          <button class="btn-view-poster-link"
+            onclick="openLightboxDirect('pictures/posters/ODYSSEUS_REYA.jpg', 'Plakat Rodowodowy: Nebesniy Aljans Odysseus')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zobacz plakat rodowodu miotu
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. S'DERRIK DES COSTYS DU TOMBERG -->
+      <div class="parent-card reveal-elem" data-parent-type="sire"
+        data-photos='[{"src":"pictures/parents/derrik/DERRIK_MEDAL.jpg","title":"S\u0027Derrik Des Costys Du Tomberg — Wystawa"},{"src":"pictures/parents/derrik/DERRIK.jpg","title":"S\u0027Derrik Des Costys Du Tomberg — Sylwetka"},{"src":"pictures/posters/DERRIK_MISHELE_2026.jpg","title":"Plakat Rodowodowy: S\u0027Derrik × Mishele (16.02.2026)"}]'>
+        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
+          <img src="pictures/parents/derrik/DERRIK_MEDAL.jpg" alt="S'Derrik Des Costys Du Tomberg">
+          <span class="parent-role-badge">♂ Ojciec / Import Francja</span>
+          <span class="parent-award-badge">Prestiżowa Linia</span>
+          <span class="parent-photos-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            3 zdjęcia
+          </span>
+          <div class="parent-view-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        </div>
+        <div class="parent-info">
+          <h3 class="parent-name">S'DERRIK DES COSTYS DU TOMBERG</h3>
+          <div class="parent-color">Black Tricolor • Import z Francji</div>
+
+          <div class="parent-pedigree-box">
+            <div class="parent-pedigree-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Rodowód FCI (Linie Francuskie &amp; USA):
+            </div>
+            <div class="pedigree-line">
+              <strong>Ojciec:</strong> Hearthside Tougher Than Dirt<br>
+              <span style="font-size: 11px; color: #8892b0;">(Windrift's Got It Goin' On × Hearthside Dirty
+                Harriet)</span>
+            </div>
+            <div class="pedigree-line" style="margin-top: 6px;">
+              <strong>Matka:</strong> Nocturnal Dark Dare Des Costys Du Tomberg<br>
+              <span style="font-size: 11px; color: #8892b0;">(Pine Spring Aliyah Steal My Show × Solis Catch Me If You
+                Can)</span>
+            </div>
+          </div>
+
+          <div class="parent-tests">
+            <div class="test-pill">
+              <div class="test-pill-label">Biodra / Łokcie</div>
+              <div class="test-pill-val">HD-A/A • ED-0/0</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">DNA Oczy</div>
+              <div class="test-pill-val">PRCD +/+ • CEA +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Mielopatia DM</div>
+              <div class="test-pill-val">DM1A +/+ (czysty)</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">MDR1 &amp; HUU</div>
+              <div class="test-pill-val">MDR1 -/+ • HUU -/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Genotyp Umaszczenia</div>
+              <div class="test-pill-val" style="color: var(--gold-light);">LocB-B/b • LocM-m/m • LocE-Em/E</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Dodatkowe Loci</div>
+              <div class="test-pill-val" style="color: var(--gold-light);">LocD-D/D • LocS-S/S • LocA-at/at</div>
+            </div>
+          </div>
+
+          <button class="btn-view-poster-link"
+            onclick="openLightboxDirect('pictures/posters/DERRIK_MISHELE_2026.jpg', 'Plakat Rodowodowy: S\'Derrik Des Costys Du Tomberg × Mishele')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zobacz plakat rodowodu miotu
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. AMBER MANOR AURELIYA -->
+      <div class="parent-card reveal-elem" data-parent-type="dam"
+        data-photos='[{"src":"pictures/parents/aureliya/FB_IMG_1794696620276.jpg","title":"Amber Manor Aureliya — Red Tricolor"},{"src":"pictures/posters/ODYSSEUS_REYA.jpg","title":"Plakat Rodowodowy: Odysseus × Amber Manor Aureliya"}]'>
+        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
+          <img src="pictures/parents/aureliya/FB_IMG_1794696620276.jpg" alt="Amber Manor Aureliya">
+          <span class="parent-role-badge">♀ Matka / Suka Hodowlana</span>
+          <span class="parent-award-badge">NHAT-EXCELLENT</span>
+          <span class="parent-photos-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            2 zdjęcia
+          </span>
+          <div class="parent-view-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        </div>
+        <div class="parent-info">
+          <h3 class="parent-name">AMBER MANOR AURELIYA</h3>
+          <div class="parent-color">Red Tricolor • Suka Założycielska</div>
+
+          <div class="parent-pedigree-box">
+            <div class="parent-pedigree-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Rodowód FCI:
+            </div>
+            <div class="pedigree-line">
+              <strong>Ojciec:</strong> Fraytal'U-Key<br>
+              <span style="font-size: 11px; color: #8892b0;">(Risingstar's Heaven Sent × Halle Berry Of Hickory
+                Lake)</span>
+            </div>
+            <div class="pedigree-line" style="margin-top: 6px;">
+              <strong>Matka:</strong> Aurum Dog Beatris<br>
+              <span style="font-size: 11px; color: #8892b0;">(Exotic Chocolat Of Crystal Lake × Fansy-Flower Des Chemins
+                Cathates)</span>
+            </div>
+          </div>
+
+          <div class="parent-tests">
+            <div class="test-pill">
+              <div class="test-pill-label">Biodra / Łokcie</div>
+              <div class="test-pill-val">HD-A/A • ED-0/0</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Badanie Oczu</div>
+              <div class="test-pill-val">Eyes Clear</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Panel Genetyczny</div>
+              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">MDR1 Wrażliwość</div>
+              <div class="test-pill-val">MDR +/+ (czysty)</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Układ Nerwowy</div>
+              <div class="test-pill-val">DM +/+ • NCL +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Test Pasterski</div>
+              <div class="test-pill-val">NHAT FCI Excellent</div>
+            </div>
+          </div>
+
+          <button class="btn-view-poster-link"
+            onclick="openLightboxDirect('pictures/posters/ODYSSEUS_REYA.jpg', 'Plakat Rodowodowy: Odysseus × Amber Manor Aureliya')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zobacz plakat rodowodu miotu
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. YASNAYA LELYA -->
+      <div class="parent-card reveal-elem" data-parent-type="dam"
+        data-photos='[{"src":"pictures/parents/lelya/lelya.jpg","title":"Yasnaya Lelya — Red Merle"},{"src":"pictures/parents/lelya/lelya2.jpg","title":"Yasnaya Lelya — Profil"},{"src":"pictures/posters/ODYSSEUS_LELYA.jpg","title":"Plakat Rodowodowy: Odysseus × Yasnaya Lelya"}]'>
+        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
+          <img src="pictures/parents/lelya/lelya.jpg" alt="Yasnaya Lelya">
+          <span class="parent-role-badge">♀ Matka / Suka Hodowlana</span>
+          <span class="parent-award-badge">Red Merle / Merle</span>
+          <span class="parent-photos-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            3 zdjęcia
+          </span>
+          <div class="parent-view-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        </div>
+        <div class="parent-info">
+          <h3 class="parent-name">YASNAYA LELYA</h3>
+          <div class="parent-color">Merle • Wybitna Linia Mateczna</div>
+
+          <div class="parent-pedigree-box">
+            <div class="parent-pedigree-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Rodowód FCI:
+            </div>
+            <div class="pedigree-line">
+              <strong>Ojciec:</strong> Fraytal' Lasting Imprashn<br>
+              <span style="font-size: 11px; color: #8892b0;">(Moon Shine Blue Red Snapper × Mangry's Star Angel
+                Celebrity)</span>
+            </div>
+            <div class="pedigree-line" style="margin-top: 6px;">
+              <strong>Matka:</strong> Aurum Dog Anzhelika Markuisa Angelov<br>
+              <span style="font-size: 11px; color: #8892b0;">(Exotic Chocolat Of Crystal Lake × Fansy-Flower Des Chemins
+                Cathates)</span>
+            </div>
+          </div>
+
+          <div class="parent-tests">
+            <div class="test-pill">
+              <div class="test-pill-label">Biodra / Łokcie</div>
+              <div class="test-pill-val">HD-B • ED-0/0</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Badanie Oczu</div>
+              <div class="test-pill-val">Eyes Clear</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Panel DNA Oczy</div>
+              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">MDR1 Wrażliwość</div>
+              <div class="test-pill-val">MDR +/+ (czysty)</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Układ Nerwowy</div>
+              <div class="test-pill-val">DM +/+ • NCL +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Socjalizacja</div>
+              <div class="test-pill-val">Domowy charakter</div>
+            </div>
+          </div>
+
+          <button class="btn-view-poster-link"
+            onclick="openLightboxDirect('pictures/posters/ODYSSEUS_LELYA.jpg', 'Plakat Rodowodowy: Odysseus × Yasnaya Lelya')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zobacz plakat rodowodu miotu
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. MISHELE -->
+      <div class="parent-card reveal-elem" data-parent-type="dam"
+        data-photos='[{"src":"pictures/parents/mishele/mishele.jpg","title":"Mishele — BOB Białystok (Blue Merle & Tan)"},{"src":"pictures/parents/mishele/mishele2.jpg","title":"Mishele — Blue Merle & Tan"},{"src":"pictures/posters/DERRIK_MISHELE_2026.jpg","title":"Plakat Rodowodowy: S\u0027Derrik × Mishele (16.02.2026)"}]'>
+        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
+          <img src="pictures/parents/mishele/mishele.jpg" alt="Mishele Blue Merle">
+          <span class="parent-role-badge">♀ Matka / Suka Hodowlana</span>
+          <span class="parent-award-badge">Blue Merle Champion</span>
+          <span class="parent-photos-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            4 zdjęcia
+          </span>
+          <div class="parent-view-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        </div>
+        <div class="parent-info">
+          <h3 class="parent-name">MISHELE</h3>
+          <div class="parent-color">Blue Merle • Typ Amerykański</div>
+
+          <div class="parent-pedigree-box">
+            <div class="parent-pedigree-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Rodowód FCI:
+            </div>
+            <div class="pedigree-line">
+              <strong>Ojciec:</strong> Indigo Pride of Justin<br>
+              <span style="font-size: 11px; color: #8892b0;">(Seventy Seven Lucky And Brave × Sarah Jessica Pride Of
+                Justin)</span>
+            </div>
+            <div class="pedigree-line" style="margin-top: 6px;">
+              <strong>Matka:</strong> California Star Snow Winner<br>
+              <span style="font-size: 11px; color: #8892b0;">(Seventy Seven Ordess × Nebesniy Aljans Supra Karma)</span>
+            </div>
+          </div>
+
+          <div class="parent-tests">
+            <div class="test-pill">
+              <div class="test-pill-label">Biodra / Łokcie</div>
+              <div class="test-pill-val">HD-A/A • ED-0/0</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Badanie Oczu</div>
+              <div class="test-pill-val">Eyes Clear</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">DNA Zaćma &amp; Oczy</div>
+              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">MDR1 Wrażliwość</div>
+              <div class="test-pill-val">MDR +/+ (czysty)</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Układ Nerwowy</div>
+              <div class="test-pill-val">DM +/+ • NCL +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Umaszczenie</div>
+              <div class="test-pill-val">Blue Merle &amp; Tan</div>
+            </div>
+          </div>
+
+          <button class="btn-view-poster-link"
+            onclick="openLightboxDirect('pictures/posters/DERRIK_MISHELE_2026.jpg', 'Plakat Rodowodowy: S\'Derrik × Mishele')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zobacz plakat rodowodu miotu
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LITTERS & PEDIGREE ARTWORK POSTERS (ORIGINAL GRAPHICS) -->
+  <section id="posters">
+    <div class="posters-container">
+      <div class="section-header reveal-elem">
+        <div class="section-label">Oficjalne Plakaty Miotów</div>
+        <h2 class="section-title">Zapowiedzi miotów &amp; <span>rodowody FCI</span></h2>
+        <div class="divider-gold"></div>
+        <p class="section-desc">
+          Oto oryginalne grafiki hodowlane Aure Le Shepherd FCI. Kliknij na dowolny plakat, aby otworzyć go w pełnym
+          powiększeniu i przeanalizować wszystkie pokolenia przodków oraz certyfikaty rodziców.
+        </p>
+      </div>
+
+      <div class="posters-grid">
+        <!-- POSTER 0: S'DERRIK x MISHELE (LATEST LITTER 2026) -->
+        <div class="poster-card reveal-elem"
+          onclick="openLightboxDirect('pictures/posters/DERRIK_MISHELE_2026.jpg', 'Miot: S\'Derrik Des Costys Du Tomberg × Mishele • D.O.B: 16.02.2026')">
+          <div class="poster-img-wrap">
+            <img src="pictures/posters/DERRIK_MISHELE_2026.jpg" alt="Miot S'Derrik x Mishele 16.02.2026">
+            <div class="poster-overlay">
+              <span class="poster-tag">D.O.B: 16.02.2026</span>
+              <h3 class="poster-title">S'Derrik × Mishele</h3>
+              <div class="poster-meta">6 piesków &amp; 2 suczki • FCI</div>
+              <div class="poster-zoom-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+                <span>Powiększ plakat rodowodu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POSTER 1: ODYSSEUS x AURELIYA -->
+        <div class="poster-card reveal-elem"
+          onclick="openLightboxDirect('pictures/posters/ODYSSEUS_REYA.jpg', 'Miot: Nebesniy Aljans Odysseus × Amber Manor Aureliya • D.O.B: 28.08.2024')">
+          <div class="poster-img-wrap">
+            <img src="pictures/posters/ODYSSEUS_REYA.jpg" alt="Miot Odysseus x Amber Manor Aureliya">
+            <div class="poster-overlay">
+              <span class="poster-tag">D.O.B: 28.08.2024</span>
+              <h3 class="poster-title">Odysseus × Amber Manor Aureliya</h3>
+              <div class="poster-meta">3 suczki Red Tri • 2 suczki Black Tri • 1 piesek Black Tri</div>
+              <div class="poster-zoom-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+                <span>Powiększ plakat rodowodu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POSTER 2: ODYSSEUS x LELYA -->
+        <div class="poster-card reveal-elem"
+          onclick="openLightboxDirect('pictures/posters/ODYSSEUS_LELYA.jpg', 'Miot: Nebesniy Aljans Odysseus × Yasnaya Lelya • D.O.B: 18.09.2024')">
+          <div class="poster-img-wrap">
+            <img src="pictures/posters/ODYSSEUS_LELYA.jpg" alt="Miot Odysseus x Yasnaya Lelya">
+            <div class="poster-overlay">
+              <span class="poster-tag">D.O.B: 18.09.2024</span>
+              <h3 class="poster-title">Odysseus × Yasnaya Lelya</h3>
+              <div class="poster-meta">3 pieski Black Tri • 2 pieski Red Tri • 1 suczka Red Merle</div>
+              <div class="poster-zoom-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  <line x1="11" y1="8" x2="11" y2="14" />
+                  <line x1="8" y1="11" x2="14" y2="11" />
+                </svg>
+                <span>Powiększ plakat rodowodu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUPPIES GALLERY -->
+  <section id="puppies">
+    <div class="section-header reveal-elem">
+      <div class="section-label">Galeria Szczeniąt</div>
+      <h2 class="section-title">Poznaj nasze <span>cudowne maluchy</span></h2>
+      <div class="divider-gold"></div>
+      <p class="section-desc">
+        Każde szczenię z naszych miotów jest starannie socjalizowane i wychowywane z miłością. Filtruj według płci oraz
+        maści, a jeśli maluch skradnie Twoje serce — kliknij "Zapytaj".
+      </p>
+    </div>
+
+    <div class="gallery-filter-bar reveal-elem">
+      <button class="gallery-filter-btn active" data-filter="all">Wszystkie Szczenięta</button>
+      <button class="gallery-filter-btn" data-filter="male">Pieski ♂</button>
+      <button class="gallery-filter-btn" data-filter="female">Suczki ♀</button>
+      <button class="gallery-filter-btn" data-filter="blacktri">Black Tri</button>
+      <button class="gallery-filter-btn" data-filter="merle">Blue &amp; Red Merle</button>
+    </div>
+
+    <div class="puppy-masonry" id="puppyGrid">
+      <!-- MALE 1 -->
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 1 — Black Tricolor">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male1/make1_1.jpg" alt="Piesek 1 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 1</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 1</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 1 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 1 — Profil">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male1/male1_2.jpg" alt="Piesek 1 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 1</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 1</div>
+            <div class="puppy-color-desc">Postawa wystawowa</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 1 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 1 — Portret">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male1/male1_3.jpg" alt="Piesek 1 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 1</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 1</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 1 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <!-- MALE 2 -->
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 2 — Black Tricolor">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male2/male2_1.jpg" alt="Piesek 2 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 2</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 2</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 2 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 2 — Spojrzenie">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male2/male2_2.jpg" alt="Piesek 2 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 2</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 2</div>
+            <div class="puppy-color-desc">Cudowny wyraz</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 2 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 2 — Portret">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male2/male2_3.jpg" alt="Piesek 2 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 2</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 2</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 2 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <!-- MALE 3 -->
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 3 — Black Tricolor">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male3/male3_1.jpg" alt="Piesek 3 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 3</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 3</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 3 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 3 — Profil">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male3/male3_2.jpg" alt="Piesek 3 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 3</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 3</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 3 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 3 — Portret">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male3/male3_3.jpg" alt="Piesek 3 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 3</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 3</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 3 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 3 — Spojrzenie">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male3/male3_4.jpg" alt="Piesek 3 Black Tri" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 3</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 3</div>
+            <div class="puppy-color-desc">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 3 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <!-- MALE 4 — BLUE MERLE -->
+      <div class="puppy-card reveal-elem" data-tags="male merle" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 4 — Blue Merle">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male4/male4_1.jpg" alt="Piesek 4 Blue Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #60a5fa; color: #93c5fd;">♂ Piesek 4</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 4</div>
+            <div class="puppy-color-desc" style="color: #93c5fd;">Blue Merle</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 4 (Blue Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male merle" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 4 — Uśmiechnięty Blue Merle">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male4/male4_3.jpg" alt="Piesek 4 Blue Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #60a5fa; color: #93c5fd;">♂ Piesek 4</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 4</div>
+            <div class="puppy-color-desc" style="color: #93c5fd;">Błękitne plamki</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 4 (Blue Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male merle" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 4 — Portret">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male4/male4_4.jpg" alt="Piesek 4 Blue Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #60a5fa; color: #93c5fd;">♂ Piesek 4</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 4</div>
+            <div class="puppy-color-desc" style="color: #93c5fd;">Blue Merle</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 4 (Blue Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <!-- MALE 5 — RED MERLE -->
+      <div class="puppy-card reveal-elem" data-tags="male merle" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 5 — Red Merle">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male5/male5_1.jpg" alt="Piesek 5 Red Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f87171; color: #fca5a5;">♂ Piesek 5</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 5</div>
+            <div class="puppy-color-desc" style="color: #fca5a5;">Red Merle</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 5 (Red Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male merle" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 5 — Portret Red Merle">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male5/male5_2.jpg" alt="Piesek 5 Red Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f87171; color: #fca5a5;">♂ Piesek 5</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 5</div>
+            <div class="puppy-color-desc" style="color: #fca5a5;">Cudowny maluszek</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 5 (Red Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male merle" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 5 — Profil">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male5/male5_3.jpg" alt="Piesek 5 Red Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f87171; color: #fca5a5;">♂ Piesek 5</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 5</div>
+            <div class="puppy-color-desc" style="color: #fca5a5;">Red Merle</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 5 (Red Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <!-- MALE 6 — RED TRI -->
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 6 — Red Tricolor">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male6/male6_1.jpg" alt="Piesek 6" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 6</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 6</div>
+            <div class="puppy-color-desc">Red Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 6 (Red Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="male blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Piesek 6 — Portret">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/male6/male6_2.jpg" alt="Piesek 6" loading="lazy">
+          <span class="puppy-badge">♂ Piesek 6</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Piesek 6</div>
+            <div class="puppy-color-desc">Red Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Piesek 6 (Red Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <!-- FEMALE 1 — BLACK TRI -->
+      <div class="puppy-card reveal-elem" data-tags="female blacktri" onclick="openLightboxFromCard(this)"
+        data-title="Suczka 1 — Black Tricolor">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/female1/female1_1.jpg" alt="Suczka 1 Black Tri" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f472b6; color: #fbcfe8;">♀ Suczka 1</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Suczka 1</div>
+            <div class="puppy-color-desc" style="color: #fbcfe8;">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Suczka 1 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+      <div class="puppy-card reveal-elem" data-tags="female merle" onclick="openLightboxFromCard(this)"
+        data-title="Suczka 1 — Profil">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/female1/female1_2.jpg" alt="Suczka 1 Black Tr" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f472b6; color: #fbcfe8;">♀ Suczka 1</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Suczka 1</div>
+            <div class="puppy-color-desc" style="color: #fbcfe8;">Black Tricolor</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Suczka 1 (Black Tri)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <!-- FEMALE 2 — RED MERLE -->
+      <div class="puppy-card reveal-elem" data-tags="female merle" onclick="openLightboxFromCard(this)"
+        data-title="Suczka 2 — Red Merle">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/female2/femail2_1.jpg" alt="Suczka 2 Red Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f472b6; color: #fbcfe8;">♀ Suczka 2</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Suczka 2</div>
+            <div class="puppy-color-desc" style="color: #fbcfe8;">Red Merle</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Suczka 2 (Red Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="female merle" onclick="openLightboxFromCard(this)"
+        data-title="Suczka 2 — Uroczy Pyszczek">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/female2/femail2_2.jpg" alt="Suczka 2 Red Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f472b6; color: #fbcfe8;">♀ Suczka 2</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Suczka 2</div>
+            <div class="puppy-color-desc" style="color: #fbcfe8;">Czysta słodycz</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Suczka 2 (Red Merle)')">Zapytaj</button>
+        </div>
+      </div>
+
+      <div class="puppy-card reveal-elem" data-tags="female merle" onclick="openLightboxFromCard(this)"
+        data-title="Suczka 2 — Portret">
+        <div class="puppy-thumb">
+          <img src="pictures/puppies/female2/femail2_3.jpg" alt="Suczka 2 Red Merle" loading="lazy">
+          <span class="puppy-badge" style="border-color: #f472b6; color: #fbcfe8;">♀ Suczka 2</span>
+          <div class="puppy-view-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg></div>
+        </div>
+        <div class="puppy-meta">
+          <div>
+            <div class="puppy-title">Suczka 2</div>
+            <div class="puppy-color-desc" style="color: #fbcfe8;">Red Merle</div>
+          </div>
+          <button class="btn-inquire-quick" onclick="inquirePuppy(event, 'Suczka 2 (Red Merle)')">Zapytaj</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH TESTING -->
+  <section id="health">
+    <div class="health-grid-layout">
+      <div class="health-content reveal-elem">
+        <div class="section-label">Profilaktyka i Odpowiedzialność</div>
+        <h3 class="section-title">Zdrowie stawów &amp; <span>genetyka bez kompromisów</span></h3>
+        <div class="divider-gold" style="margin-left: 0;"></div>
+        <p>
+          Owczarek australijski to rasa pełna energii i chęci do pracy. W hodowli <strong>Aure Le Shepherd</strong>
+          bezpieczeństwo zdrowotne przyszłych właścicieli stawiamy na pierwszym miejscu. Każde skojarzenie jest
+          skrupulatnie analizowane pod kątem nosicielstwa mutacji recesywnych, by wykluczyć ryzyko chorób dziedzicznych.
+        </p>
+
+        <table class="health-tests-table">
+          <tr class="health-row">
+            <td class="health-cell">
+              <div class="health-cell-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+                Stawy Biodrowe (HD) i Łokciowe (ED)
+              </div>
+              <div class="health-cell-desc">RTG potwierdzone przez uprawnionych lekarzy weterynarii ZKwP. Wszystkie psy
+                mają wynik HD-A i ED-0/0.</div>
+            </td>
+            <td class="health-cell health-cell-status">HD-A / ED-0/0</td>
+          </tr>
+          <tr class="health-row">
+            <td class="health-cell">
+              <div class="health-cell-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                </svg>
+                Oczy: CEA, PRA-prcd, Zaćma HSF4
+              </div>
+              <div class="health-cell-desc">Badania genetyczne DNA wykluczające anomalie oczu collie, postępujący zanik
+                siatkówki oraz zaćmę dziedziczną.</div>
+            </td>
+            <td class="health-cell health-cell-status">CLEAR / CZYSTE</td>
+          </tr>
+          <tr class="health-row">
+            <td class="health-cell">
+              <div class="health-cell-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                Mutacja genu MDR1 (Wrażliwość na leki)
+              </div>
+              <div class="health-cell-desc">Status genu oporności wielolekowej zbadany u każdego rodzica. Właściciele
+                otrzymują pełną informację.</div>
+            </td>
+            <td class="health-cell health-cell-status">ZBADANY STATUS</td>
+          </tr>
+          <tr class="health-row">
+            <td class="health-cell">
+              <div class="health-cell-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                NHAT (Natural Herding Aptitude Test)
+              </div>
+              <div class="health-cell-desc">Oficjalny egzamin predyspozycji pasterskich FCI zdany z najwyższą oceną
+                EXCELLENT!</div>
+            </td>
+            <td class="health-cell health-cell-status">FCI EXCELLENT</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="health-card-banner reveal-elem">
+        <div class="health-card-badge-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <polyline points="9 12 11 14 15 10" />
+          </svg>
+        </div>
+        <h4>Gwarancja Zdrowia</h4>
+        <p>
+          Kupując szczenię w Aure Le Shepherd otrzymujesz pełną dokumentację weterynaryjną, wyniki badań genetycznych
+          rodziców oraz pisemną umowę kupna-sprzedaży z gwarancją pochodzenia.
+        </p>
+        <div class="health-cert-tags">
+          <span class="health-tag">FCI 95/2022</span>
+          <span class="health-tag">ZKwP 5608/A</span>
+          <span class="health-tag">DNA Tested</span>
+          <span class="health-tag">HD-A / ED-0/0</span>
+          <span class="health-tag">MDR1 Tested</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREED INFO -->
+  <section id="breed">
+    <div class="breed-container">
+      <div class="section-header reveal-elem">
+        <div class="section-label">O Rasie</div>
+        <h2 class="section-title">Dlaczego <span>Owczarek Australijski?</span></h2>
+        <div class="divider-gold"></div>
+        <p class="section-desc">
+          Aussie to pies o niezwykłej inteligencji, oddaniu człowiekowi i wszechstronnych zdolnościach. Sprawdź, czy ta
+          wspaniała rasa pasuje do Twojego stylu życia.
+        </p>
+      </div>
+
+      <div class="breed-grid">
+        <div class="breed-box reveal-elem">
+          <div class="breed-box-num">01</div>
+          <h4>Niezwykła Inteligencja</h4>
+          <p>
+            Owczarki australijskie uczą się błyskawicznie i uwielbiają współpracę z człowiekiem (tzw. "will to please").
+            Świetnie odnajdują się w sportach kynologicznych: agility, frisbee, obedience czy pasieniu.
+          </p>
+        </div>
+        <div class="breed-box reveal-elem">
+          <div class="breed-box-num">02</div>
+          <h4>Typ Amerykański</h4>
+          <p>
+            Psy z naszej hodowli reprezentują ceniony typ amerykański: mocną kość, piękną, obfitą szatę, wyrazistą głowę
+            i harmonijny, elegancki ruch o niesamowitej dynamice.
+          </p>
+        </div>
+        <div class="breed-box reveal-elem">
+          <div class="breed-box-num">03</div>
+          <h4>Wierny Przyjaciel Rodziny</h4>
+          <p>
+            Mocno przywiązuje się do swoich opiekunów, wspaniale dogaduje się z dziećmi oraz innymi zwierzętami
+            domowymi. Odpowiednio wybiegany i stymulowany umysłowo, w domu jest oazą spokoju.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT PUPPIES RECEIVE -->
+  <section id="offer">
+    <div class="section-header reveal-elem">
+      <div class="section-label">Standard Aure Le Shepherd</div>
+      <h2 class="section-title">Co otrzymujesz z <span>naszym szczenięciem</span></h2>
+      <div class="divider-gold"></div>
+      <p class="section-desc">
+        Dbamy o każdy detal, aby zmiana domu była dla malucha i nowych właścicieli bezstresowa i pełna radości.
+      </p>
+    </div>
+
+    <div class="offer-cards-grid">
+      <div class="offer-card reveal-elem">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+        </div>
+        <h4>Metryka FCI / ZKwP</h4>
+        <p>Oficjalny dokument uprawniający do wyrobienia międzynarodowego rodowodu FCI honorowanego na całym świecie.
+        </p>
+      </div>
+
+      <div class="offer-card reveal-elem">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </div>
+        <h4>Mikrochip &amp; Baza</h4>
+        <p>Zarejestrowany numer mikrochip zgodny z normami ISO, wpisany do ogólnopolskiej i europejskiej bazy danych.
+        </p>
+      </div>
+
+      <div class="offer-card reveal-elem">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <h4>Książeczka Zdrowia</h4>
+        <p>Komplet szczepień stosownych do wieku, regularne odrobaczenia oraz przegląd miotu wykonany przez komisję
+          ZKwP.</p>
+      </div>
+
+      <div class="offer-card reveal-elem">
+        <div class="offer-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        </div>
+        <h4>Bogata Wyprawka</h4>
+        <p>Zapas karmy super-premium na start, kocyk z zapachem mamy, zabawki, gryzaki oraz poradnik pielęgnacji i
+          wychowania.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-header reveal-elem">
+      <div class="section-label">Częste pytania</div>
+      <h2 class="section-title">Wszystko, co <span>warto wiedzieć</span></h2>
+      <div class="divider-gold"></div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item reveal-elem">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Jak wygląda proces rezerwacji szczenięcia?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></div>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Pierwszym krokiem jest kontakt telefoniczny, mailowy lub przez formularz. Chcemy poznać przyszłych
+            właścicieli, ich tryb życia i oczekiwania względem psa. Po wstępnej akceptacji podpisujemy umowę
+            rezerwacyjną i wpłacany jest zadatek, gwarantujący wybór szczenięcia z danego miotu.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal-elem">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>W jakim wieku szczenię może opuścić hodowlę?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></div>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Szczenięta opuszczają naszą hodowlę po ukończeniu 8. tygodnia życia. Są wtedy po formalnym przeglądzie miotu
+            przez sędziego ZKwP, zaszczepione, kilkukrotnie odrobaczone i zaczipowane. Dla szczeniąt wyjeżdżających za
+            granicę organizujemy wyrobienie paszportu i niezbędne szczepienia przeciwko wściekliźnie.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal-elem">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Czy owczarek australijski nadaje się do mieszkania w bloku?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></div>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Jak najbardziej! Dla owczarka australijskiego najważniejszy jest czas spędzony z właścicielem i aktywność
+            umysłowa oraz fizyczna, a nie metraż lokalu. Nawet pies z dużym ogrodem potrzebuje codziennych spacerów poza
+            posesję i ciekawych zadań.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal-elem">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <h4>Czy pomagacie nowym opiekunom po zakupie?</h4>
+          <div class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></div>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Tak, oferujemy dożywotni kontakt i doradztwo hodowlane. Służymy radą w kwestiach żywienia, pielęgnacji
+            szaty, zdrowia, wychowania oraz przygotowania psa do wystaw kynologicznych.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-layout">
+      <div class="contact-info-panel reveal-elem">
+        <div class="section-label">Kontakt Bezpośredni</div>
+        <h3 class="section-title" style="font-size: 28px; text-align: left;">Porozmawiajmy o <span>Twoim nowym
+            przyjacielu</span></h3>
+        <p>
+          Zapraszamy do kontaktu telefonicznego, przez WhatsApp lub wiadomość e-mail. Z przyjemnością odpowiemy na
+          wszystkie pytania dotyczące rasy i dostępnych szczeniąt.
+        </p>
+
+        <div class="contact-items-stack">
+          <div class="contact-row-item">
+            <div class="contact-circle-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <div class="contact-row-details">
+              <div class="label">Telefon / WhatsApp</div>
+              <div class="val"><a href="tel:+48694620775">+48 694 620 775</a></div>
+            </div>
+          </div>
+
+          <div class="contact-row-item">
+            <div class="contact-circle-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="M22 7l-10 7L2 7" />
+              </svg>
+            </div>
+            <div class="contact-row-details">
+              <div class="label">Adres E-mail</div>
+              <div class="val"><a href="mailto:aureleshepherd@gmail.com">aureleshepherd@gmail.com</a></div>
+            </div>
+          </div>
+
+          <div class="contact-row-item">
+            <div class="contact-circle-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+              </svg>
+            </div>
+            <div class="contact-row-details">
+              <div class="label">Facebook Fanpage</div>
+              <div class="val"><a href="https://www.facebook.com/aureleshepherd/" target="_blank"
+                  rel="noopener">facebook.com/aureleshepherd</a></div>
+            </div>
+          </div>
+
+          <div class="contact-row-item">
+            <div class="contact-circle-icon">
+              <svg viewBox="0 0 24 24" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div class="contact-row-details">
+              <div class="label">Lokalizacja</div>
+              <div class="val">Warszawa &amp; okolice, woj. mazowieckie, Polska</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="direct-contact-actions">
+          <a href="tel:+48694620775" class="btn btn-primary" style="padding: 12px 24px; font-size: 12px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Zadzwoń teraz
+          </a>
+          <a href="https://wa.me/48694620775" target="_blank" rel="noopener" class="btn btn-whatsapp"
+            style="padding: 12px 24px; font-size: 12px;">
+            Napisz na WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="application-embed-wrapper reveal-elem">
+        <div class="application-header-bar">
+          <div class="application-title-box">
+            <span class="application-badge">Oficjalna Ankieta Rezerwacji • FCI</span>
+            <h3 class="application-title">Potential Owner Application</h3>
+            <p class="application-subtitle">Wypełnij poniższą ankietę dla przyszłych właścicieli. Odpowiedzi pozwolą nam
+              lepiej poznać Twoje oczekiwania i dobrać idealne szczenię z naszej hodowli.</p>
+          </div>
+          <a href="https://forms.gle/HxAnGdB3tJ92WyRJA" target="_blank" rel="noopener noreferrer"
+            class="btn btn-outline app-external-btn" title="Otwórz ankietę w nowej karcie">
+            <span>Otwórz w nowej karcie</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="application-iframe-card">
+          <iframe src="https://forms.gle/HxAnGdB3tJ92WyRJA" title="Aure Le Shepherd FCI - Potential Owner Application"
+            width="100%" height="880" frameborder="0" marginheight="0" marginwidth="0" allowfullscreen loading="lazy">
+            Ładowanie formularza aplikacji...
+          </iframe>
+        </div>
+
+        <div class="application-footer-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>Jeśli formularz nie ładuje się prawidłowo w Twojej przeglądarce, możesz wypełnić go bezpośrednio: <a
+              href="https://forms.gle/HxAnGdB3tJ92WyRJA" target="_blank" rel="noopener noreferrer">Otwórz formularz
+              Google Forms</a>.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING QUICK ACTION BUTTONS -->
+  <div class="fab-contact">
+    <a href="https://wa.me/48694620775" target="_blank" rel="noopener" class="fab-btn fab-whatsapp"
+      aria-label="Napisz na WhatsApp">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
+      </svg>
+    </a>
+    <a href="tel:+48694620775" class="fab-btn fab-phone" aria-label="Zadzwoń do hodowcy">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Aure Le Shepherd FCI</h4>
+        <p>
+          Domowa hodowla owczarków australijskich typu amerykańskiego zarejestrowana w Związku Kynologicznym w Polsce
+          (ZKwP Oddział Warszawa, nr rej. 5608/A) oraz Fédération Cynologique Internationale (FCI nr rej. 95/2022).
+        </p>
+        <p style="margin-top: 12px; color: var(--gold-light);">
+          Hodowcy: Svitlana &amp; Oleg
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Nawigacja</h4>
+        <ul>
+          <li><a href="#about">O nas</a></li>
+          <li><a href="#dogs">Nasze psy (Rodzice)</a></li>
+          <li><a href="#posters">Mioty &amp; Rodowody</a></li>
+          <li><a href="#puppies">Dostępne szczenięta</a></li>
+          <li><a href="#health">Wyniki badań DNA</a></li>
+          <li><a href="#offer">Co otrzymujesz</a></li>
+          <li><a href="#contact">Ankieta (Application)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Media &amp; Kontakt</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/aureleshepherd/" target="_blank" rel="noopener">Facebook:
+              @aureleshepherd</a></li>
+          <li><a href="tel:+48694620775">Tel: +48 694 620 775</a></li>
+          <li><a href="mailto:aureleshepherd@gmail.com">aureleshepherd@gmail.com</a></li>
+          <li><span>Warszawa / woj. mazowieckie, Polska</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; 2021–2026 Aure Le Shepherd FCI • Wszelkie prawa zastrzeżone</div>
+      <div style="display: flex; gap: 16px;">
+        <span>ZKwP 5608/A</span>
+        <span>•</span>
+        <span>FCI 95/2022</span>
+        <span>•</span>
+        <span>Owczarek Australijski</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <div class="lightbox-content-box">
+      <button class="lightbox-btn-close" onclick="closeLightbox()" aria-label="Zamknij">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <button class="lightbox-arrow lightbox-prev-btn" id="lightboxPrevBtn" onclick="navLightbox(-1)"
+        aria-label="Poprzednie">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="lightbox-img-stage">
+        <img id="lightboxImgEl" class="lightbox-img-el" src="" alt="" onclick="toggleLightboxZoom()"
+          title="Kliknij, aby powiększyć 1:1">
+      </div>
+      <div class="lightbox-caption-row">
+        <div id="lightboxCaption" class="lightbox-caption"></div>
+        <div id="lightboxCounter" class="lightbox-counter"></div>
+      </div>
+      <div id="lightboxThumbs" class="lightbox-thumbs"></div>
+
+      <button class="lightbox-arrow lightbox-next-btn" id="lightboxNextBtn" onclick="navLightbox(1)"
+        aria-label="Następne">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+
+
+  <script>
+    // ===== PRELOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const pre = document.getElementById('preloader');
+        if (pre) pre.classList.add('hidden');
+      }, 500);
+    });
+
+    // ===== NAVBAR SCROLL & HAMBURGER =====
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(l => {
+      l.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ===== PARTICLES =====
+    const particlesContainer = document.getElementById('particles');
+    if (particlesContainer) {
+      for (let i = 0; i < 35; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (Math.random() * 7 + 6) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        const size = Math.random() * 2.5 + 1.2;
+        p.style.width = p.style.height = size + 'px';
+        particlesContainer.appendChild(p);
+      }
+    }
+
+    // ===== SCROLL REVEAL =====
+    const reveals = document.querySelectorAll('.reveal-elem');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    reveals.forEach(r => revealObserver.observe(r));
+
+    // ===== PARENTS FILTER =====
+    const parentFilterBtns = document.querySelectorAll('.parent-filter-btn');
+    const parentCards = document.querySelectorAll('.parent-card');
+
+    parentFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        parentFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.parentFilter;
+
+        parentCards.forEach(card => {
+          const type = card.dataset.parentType || '';
+          if (filter === 'all' || type === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ===== PUPPY GALLERY FILTER =====
+    const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+    const puppyCards = document.querySelectorAll('#puppyGrid .puppy-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        puppyCards.forEach(card => {
+          const tags = card.dataset.tags || '';
+          if (filter === 'all' || tags.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ===== FAQ ACCORDION =====
+    function toggleFaq(elem) {
+      const parent = elem.closest('.faq-item');
+      const wasActive = parent.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+      if (!wasActive) {
+        parent.classList.add('active');
+      }
+    }
+
+    // ===== LIGHTBOX SYSTEM =====
+    let currentGalleryList = [];
+    let currentGalleryIdx = 0;
+
+    function openLightboxDirect(src, caption) {
+      currentGalleryList = [{ src: src, title: caption || '' }];
+      currentGalleryIdx = 0;
+      showCurrentLightbox();
+    }
+
+    function openLightboxFromParent(cardElem) {
+      if (!cardElem) return;
+      let photos = [];
+      try {
+        photos = JSON.parse(cardElem.dataset.photos || '[]');
+      } catch (err) {
+        photos = [];
+      }
+      if (!photos.length) {
+        const img = cardElem.querySelector('.parent-img-box img');
+        const name = cardElem.querySelector('.parent-name')?.textContent || '';
+        if (img) photos = [{ src: img.src, title: name }];
+      }
+      currentGalleryList = photos;
+      currentGalleryIdx = 0;
+      showCurrentLightbox();
+    }
+
+    function openLightboxFromCard(cardElem) {
+      const visibleCards = Array.from(document.querySelectorAll('#puppyGrid .puppy-card:not(.hidden)'));
+      currentGalleryList = visibleCards.map(c => ({
+        src: c.querySelector('img').src,
+        title: c.dataset.title || ''
+      }));
+      currentGalleryIdx = visibleCards.indexOf(cardElem);
+      if (currentGalleryIdx < 0) currentGalleryIdx = 0;
+      showCurrentLightbox();
+    }
+
+    function showCurrentLightbox() {
+      if (!currentGalleryList.length) return;
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImgEl');
+      const cap = document.getElementById('lightboxCaption');
+      const counter = document.getElementById('lightboxCounter');
+      const thumbs = document.getElementById('lightboxThumbs');
+      const prevBtn = document.getElementById('lightboxPrevBtn');
+      const nextBtn = document.getElementById('lightboxNextBtn');
+
+      modal.classList.remove('zoomed');
+      const item = currentGalleryList[currentGalleryIdx];
+      img.src = item.src;
+      img.alt = item.title || '';
+      cap.textContent = item.title || '';
+
+      const hasMultiple = currentGalleryList.length > 1;
+      counter.textContent = hasMultiple ? `${currentGalleryIdx + 1} / ${currentGalleryList.length}` : '';
+      prevBtn.style.display = hasMultiple ? 'flex' : 'none';
+      nextBtn.style.display = hasMultiple ? 'flex' : 'none';
+
+      thumbs.innerHTML = '';
+      if (hasMultiple) {
+        currentGalleryList.forEach((g, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lightbox-thumb-btn' + (idx === currentGalleryIdx ? ' active' : '');
+          btn.setAttribute('aria-label', g.title || `Zdjęcie ${idx + 1}`);
+          const tImg = document.createElement('img');
+          tImg.src = g.src;
+          tImg.alt = g.title || '';
+          btn.appendChild(tImg);
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentGalleryIdx = idx;
+            showCurrentLightbox();
+          });
+          thumbs.appendChild(btn);
+        });
+      }
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function toggleLightboxZoom() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.toggle('zoomed');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.remove('active', 'zoomed');
+      document.body.style.overflow = '';
+    }
+
+    function navLightbox(dir) {
+      if (!currentGalleryList.length) return;
+      currentGalleryIdx = (currentGalleryIdx + dir + currentGalleryList.length) % currentGalleryList.length;
+      showCurrentLightbox();
+    }
+
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightboxModal');
+      if (!modal.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navLightbox(-1);
+      if (e.key === 'ArrowRight') navLightbox(1);
+    });
+
+    // ===== INQUIRE BUTTON =====
+    function inquirePuppy(e, puppyName) {
+      e.stopPropagation();
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+        const appWrapper = document.querySelector('.application-embed-wrapper');
+        if (appWrapper) {
+          appWrapper.classList.add('highlight-glow');
+          setTimeout(() => appWrapper.classList.remove('highlight-glow'), 2200);
+        }
+      }
+    }
+  </script>
+  <script src="i18n.js"></script>
+</body>
+
+</html>
