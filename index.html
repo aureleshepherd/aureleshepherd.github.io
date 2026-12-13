@@ -1606,7 +1606,7 @@
 
     .offer-cards-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
@@ -2544,14 +2544,14 @@
   <section id="about">
     <div class="about-layout">
       <div class="about-visuals reveal-elem">
-        <div class="about-image-stack">
-          <div class="about-img-main"
-            onclick="openLightboxDirect('pictures/puppies/prev_litter/FB_IMG_1794696631478.jpg', 'Aure Le Shepherd FCI — Owczarek Australijski')">
-            <img src="pictures/puppies/prev_litter/FB_IMG_1794696631478.jpg" alt="Aure Le Shepherd Pies">
+        <div class="about-image-stack"
+          data-photos='[{"src":"pictures/puppies/prev/black_1.jpg","title":"Owczarek Australijski czarny-biały"},{"src":"pictures/puppies/prev/black_2.jpg","title":"Owczarek Australijski czarny-biały"},{"src":"pictures/puppies/prev/black_3.jpg","title":"Owczarek Australijski czarny-biały"},{"src":"pictures/puppies/prev/black_4.jpg","title":"Owczarek Australijski czarny-biały"},{"src":"pictures/puppies/prev/merle_1.jpg","title":"Owczarek Australijski blue-merle"},{"src":"pictures/puppies/prev/merle_2.jpg","title":"Owczarek Australijski blue-merle"},{"src":"pictures/puppies/prev/merle_3.jpg","title":"Owczarek Australijski red-merle"},{"src":"pictures/puppies/prev/red_1.jpg","title":"Owczarek Australijski czerwony"},{"src":"pictures/puppies/prev/red_2.jpg","title":"Owczarek Australijski czerwony"},{"src":"pictures/puppies/prev/red_3.jpg","title":"Owczarek Australijski czerwony"}]'>
+
+          <div class="about-img-main" onclick="openLightboxFromParent(this.closest('.about-image-stack'))">
+            <img src="pictures/puppies/prev/black_1.jpg" alt="Aure Le Shepherd Pies">
           </div>
-          <div class="about-img-secondary"
-            onclick="openLightboxDirect('pictures/puppies/prev_litter/FB_IMG_1794696850550.jpg', 'Owczarek Australijski Blue Merle')">
-            <img src="pictures/puppies/prev_litter/FB_IMG_1794696850550.jpg" alt="Owczarek Australijski Blue Merle">
+          <div class="about-img-secondary" onclick="openLightboxFromParent(this.closest('.about-image-stack'), 5)">
+            <img src="pictures/puppies/prev/merle_2.jpg" alt="Owczarek Australijski Blue Merle">
           </div>
         </div>
         <div class="about-floating-card">
@@ -2830,7 +2830,180 @@
         </div>
       </div>
 
-      <!-- 3. AMBER MANOR AURELIYA -->
+      <!-- 3. YASNAYA LELYA -->
+      <div class="parent-card reveal-elem" data-parent-type="dam"
+        data-photos='[{"src":"pictures/parents/lelya/lelya.jpg","title":"Yasnaya Lelya — Red Merle"},{"src":"pictures/parents/lelya/lelya1.jpg","title":"Yasnaya Lelya — Smile"},{"src":"pictures/parents/lelya/lelya2.jpg","title":"Yasnaya Lelya — Profil"},{"src":"pictures/posters/ODYSSEUS_LELYA.jpg","title":"Plakat Rodowodowy: Odysseus × Yasnaya Lelya"}]'>
+        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
+          <img src="pictures/parents/lelya/lelya.jpg" alt="Yasnaya Lelya">
+          <span class="parent-role-badge">♀ Matka / Suka Hodowlana</span>
+          <span class="parent-award-badge">Red Merle / Merle</span>
+          <span class="parent-photos-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            4 zdjęcia
+          </span>
+          <div class="parent-view-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        </div>
+        <div class="parent-info">
+          <h3 class="parent-name">YASNAYA LELYA</h3>
+          <div class="parent-color">Merle • Wybitna Linia Mateczna</div>
+
+          <div class="parent-pedigree-box">
+            <div class="parent-pedigree-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Rodowód FCI:
+            </div>
+            <div class="pedigree-line">
+              <strong>Ojciec:</strong> Fraytal' Lasting Imprashn<br>
+              <span style="font-size: 11px; color: #8892b0;">(Moon Shine Blue Red Snapper × Mangry's Star Angel
+                Celebrity)</span>
+            </div>
+            <div class="pedigree-line" style="margin-top: 6px;">
+              <strong>Matka:</strong> Aurum Dog Anzhelika Markuisa Angelov<br>
+              <span style="font-size: 11px; color: #8892b0;">(Exotic Chocolat Of Crystal Lake × Fansy-Flower Des Chemins
+                Cathates)</span>
+            </div>
+          </div>
+
+          <div class="parent-tests">
+            <div class="test-pill">
+              <div class="test-pill-label">Biodra / Łokcie</div>
+              <div class="test-pill-val">HD-B • ED-0/0</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Badanie Oczu</div>
+              <div class="test-pill-val">Eyes Clear</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Panel DNA Oczy</div>
+              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">MDR1 Wrażliwość</div>
+              <div class="test-pill-val">MDR +/+ (czysty)</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Układ Nerwowy</div>
+              <div class="test-pill-val">DM +/+ • NCL +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Socjalizacja</div>
+              <div class="test-pill-val">Domowy charakter</div>
+            </div>
+          </div>
+
+          <button class="btn-view-poster-link"
+            onclick="openLightboxDirect('pictures/posters/ODYSSEUS_LELYA.jpg', 'Plakat Rodowodowy: Odysseus × Yasnaya Lelya')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zobacz plakat rodowodu miotu
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. MISHELE -->
+      <div class="parent-card reveal-elem" data-parent-type="dam"
+        data-photos='[{"src":"pictures/parents/mishele/mishele.jpg","title":"Mishele — BOB Białystok (Blue Merle & Tan)"},{"src":"pictures/parents/mishele/mishele2.jpg","title":"Mishele — Blue Merle & Tan"},{"src":"pictures/posters/DERRIK_MISHELE_2026.jpg","title":"Plakat Rodowodowy: S\u0027Derrik × Mishele (16.02.2026)"}]'>
+        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
+          <img src="pictures/parents/mishele/mishele.jpg" alt="Mishele Blue Merle">
+          <span class="parent-role-badge">♀ Matka / Suka Hodowlana</span>
+          <span class="parent-award-badge">Blue Merle Champion</span>
+          <span class="parent-photos-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            3 zdjęcia
+          </span>
+          <div class="parent-view-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </div>
+        </div>
+        <div class="parent-info">
+          <h3 class="parent-name">MISHELE</h3>
+          <div class="parent-color">Blue Merle • Typ Amerykański</div>
+
+          <div class="parent-pedigree-box">
+            <div class="parent-pedigree-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Rodowód FCI:
+            </div>
+            <div class="pedigree-line">
+              <strong>Ojciec:</strong> Indigo Pride of Justin<br>
+              <span style="font-size: 11px; color: #8892b0;">(Seventy Seven Lucky And Brave × Sarah Jessica Pride Of
+                Justin)</span>
+            </div>
+            <div class="pedigree-line" style="margin-top: 6px;">
+              <strong>Matka:</strong> California Star Snow Winner<br>
+              <span style="font-size: 11px; color: #8892b0;">(Seventy Seven Ordess × Nebesniy Aljans Supra Karma)</span>
+            </div>
+          </div>
+
+          <div class="parent-tests">
+            <div class="test-pill">
+              <div class="test-pill-label">Biodra / Łokcie</div>
+              <div class="test-pill-val">HD-A/A • ED-0/0</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Badanie Oczu</div>
+              <div class="test-pill-val">Eyes Clear</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">DNA Zaćma &amp; Oczy</div>
+              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">MDR1 Wrażliwość</div>
+              <div class="test-pill-val">MDR +/+ (czysty)</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Układ Nerwowy</div>
+              <div class="test-pill-val">DM +/+ • NCL +/+</div>
+            </div>
+            <div class="test-pill">
+              <div class="test-pill-label">Umaszczenie</div>
+              <div class="test-pill-val">Blue Merle &amp; Tan</div>
+            </div>
+          </div>
+
+          <button class="btn-view-poster-link"
+            onclick="openLightboxDirect('pictures/posters/DERRIK_MISHELE_2026.jpg', 'Plakat Rodowodowy: S\'Derrik × Mishele')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zobacz plakat rodowodu miotu
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. AMBER MANOR AURELIYA -->
       <div class="parent-card reveal-elem" data-parent-type="dam"
         data-photos='[{"src":"pictures/parents/aureliya/FB_IMG_1794696620276.jpg","title":"Amber Manor Aureliya — Red Tricolor"},{"src":"pictures/posters/ODYSSEUS_REYA.jpg","title":"Plakat Rodowodowy: Odysseus × Amber Manor Aureliya"}]'>
         <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
@@ -2906,179 +3079,6 @@
 
           <button class="btn-view-poster-link"
             onclick="openLightboxDirect('pictures/posters/ODYSSEUS_REYA.jpg', 'Plakat Rodowodowy: Odysseus × Amber Manor Aureliya')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              <line x1="11" y1="8" x2="11" y2="14" />
-              <line x1="8" y1="11" x2="14" y2="11" />
-            </svg>
-            Zobacz plakat rodowodu miotu
-          </button>
-        </div>
-      </div>
-
-      <!-- 4. YASNAYA LELYA -->
-      <div class="parent-card reveal-elem" data-parent-type="dam"
-        data-photos='[{"src":"pictures/parents/lelya/lelya.jpg","title":"Yasnaya Lelya — Red Merle"},{"src":"pictures/parents/lelya/lelya2.jpg","title":"Yasnaya Lelya — Profil"},{"src":"pictures/posters/ODYSSEUS_LELYA.jpg","title":"Plakat Rodowodowy: Odysseus × Yasnaya Lelya"}]'>
-        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
-          <img src="pictures/parents/lelya/lelya.jpg" alt="Yasnaya Lelya">
-          <span class="parent-role-badge">♀ Matka / Suka Hodowlana</span>
-          <span class="parent-award-badge">Red Merle / Merle</span>
-          <span class="parent-photos-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21 15 16 10 5 21" />
-            </svg>
-            3 zdjęcia
-          </span>
-          <div class="parent-view-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              <line x1="11" y1="8" x2="11" y2="14" />
-              <line x1="8" y1="11" x2="14" y2="11" />
-            </svg>
-          </div>
-        </div>
-        <div class="parent-info">
-          <h3 class="parent-name">YASNAYA LELYA</h3>
-          <div class="parent-color">Merle • Wybitna Linia Mateczna</div>
-
-          <div class="parent-pedigree-box">
-            <div class="parent-pedigree-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-              </svg>
-              Rodowód FCI:
-            </div>
-            <div class="pedigree-line">
-              <strong>Ojciec:</strong> Fraytal' Lasting Imprashn<br>
-              <span style="font-size: 11px; color: #8892b0;">(Moon Shine Blue Red Snapper × Mangry's Star Angel
-                Celebrity)</span>
-            </div>
-            <div class="pedigree-line" style="margin-top: 6px;">
-              <strong>Matka:</strong> Aurum Dog Anzhelika Markuisa Angelov<br>
-              <span style="font-size: 11px; color: #8892b0;">(Exotic Chocolat Of Crystal Lake × Fansy-Flower Des Chemins
-                Cathates)</span>
-            </div>
-          </div>
-
-          <div class="parent-tests">
-            <div class="test-pill">
-              <div class="test-pill-label">Biodra / Łokcie</div>
-              <div class="test-pill-val">HD-B • ED-0/0</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">Badanie Oczu</div>
-              <div class="test-pill-val">Eyes Clear</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">Panel DNA Oczy</div>
-              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">MDR1 Wrażliwość</div>
-              <div class="test-pill-val">MDR +/+ (czysty)</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">Układ Nerwowy</div>
-              <div class="test-pill-val">DM +/+ • NCL +/+</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">Socjalizacja</div>
-              <div class="test-pill-val">Domowy charakter</div>
-            </div>
-          </div>
-
-          <button class="btn-view-poster-link"
-            onclick="openLightboxDirect('pictures/posters/ODYSSEUS_LELYA.jpg', 'Plakat Rodowodowy: Odysseus × Yasnaya Lelya')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              <line x1="11" y1="8" x2="11" y2="14" />
-              <line x1="8" y1="11" x2="14" y2="11" />
-            </svg>
-            Zobacz plakat rodowodu miotu
-          </button>
-        </div>
-      </div>
-
-      <!-- 5. MISHELE -->
-      <div class="parent-card reveal-elem" data-parent-type="dam"
-        data-photos='[{"src":"pictures/parents/mishele/mishele.jpg","title":"Mishele — BOB Białystok (Blue Merle & Tan)"},{"src":"pictures/parents/mishele/mishele2.jpg","title":"Mishele — Blue Merle & Tan"},{"src":"pictures/posters/DERRIK_MISHELE_2026.jpg","title":"Plakat Rodowodowy: S\u0027Derrik × Mishele (16.02.2026)"}]'>
-        <div class="parent-img-box" onclick="openLightboxFromParent(this.closest('.parent-card'))">
-          <img src="pictures/parents/mishele/mishele.jpg" alt="Mishele Blue Merle">
-          <span class="parent-role-badge">♀ Matka / Suka Hodowlana</span>
-          <span class="parent-award-badge">Blue Merle Champion</span>
-          <span class="parent-photos-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8.5" cy="8.5" r="1.5" />
-              <polyline points="21 15 16 10 5 21" />
-            </svg>
-            4 zdjęcia
-          </span>
-          <div class="parent-view-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              <line x1="11" y1="8" x2="11" y2="14" />
-              <line x1="8" y1="11" x2="14" y2="11" />
-            </svg>
-          </div>
-        </div>
-        <div class="parent-info">
-          <h3 class="parent-name">MISHELE</h3>
-          <div class="parent-color">Blue Merle • Typ Amerykański</div>
-
-          <div class="parent-pedigree-box">
-            <div class="parent-pedigree-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-              </svg>
-              Rodowód FCI:
-            </div>
-            <div class="pedigree-line">
-              <strong>Ojciec:</strong> Indigo Pride of Justin<br>
-              <span style="font-size: 11px; color: #8892b0;">(Seventy Seven Lucky And Brave × Sarah Jessica Pride Of
-                Justin)</span>
-            </div>
-            <div class="pedigree-line" style="margin-top: 6px;">
-              <strong>Matka:</strong> California Star Snow Winner<br>
-              <span style="font-size: 11px; color: #8892b0;">(Seventy Seven Ordess × Nebesniy Aljans Supra Karma)</span>
-            </div>
-          </div>
-
-          <div class="parent-tests">
-            <div class="test-pill">
-              <div class="test-pill-label">Biodra / Łokcie</div>
-              <div class="test-pill-val">HD-A/A • ED-0/0</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">Badanie Oczu</div>
-              <div class="test-pill-val">Eyes Clear</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">DNA Zaćma &amp; Oczy</div>
-              <div class="test-pill-val">HSF4 +/+ • CEA +/+ • PRA +/+</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">MDR1 Wrażliwość</div>
-              <div class="test-pill-val">MDR +/+ (czysty)</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">Układ Nerwowy</div>
-              <div class="test-pill-val">DM +/+ • NCL +/+</div>
-            </div>
-            <div class="test-pill">
-              <div class="test-pill-label">Umaszczenie</div>
-              <div class="test-pill-val">Blue Merle &amp; Tan</div>
-            </div>
-          </div>
-
-          <button class="btn-view-poster-link"
-            onclick="openLightboxDirect('pictures/posters/DERRIK_MISHELE_2026.jpg', 'Plakat Rodowodowy: S\'Derrik × Mishele')">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -3804,18 +3804,6 @@
         <p>Komplet szczepień stosownych do wieku, regularne odrobaczenia oraz przegląd miotu wykonany przez komisję
           ZKwP.</p>
       </div>
-
-      <div class="offer-card reveal-elem">
-        <div class="offer-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
-            <path
-              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-          </svg>
-        </div>
-        <h4>Bogata Wyprawka</h4>
-        <p>Zapas karmy super-premium na start, kocyk z zapachem mamy, zabawki, gryzaki oraz poradnik pielęgnacji i
-          wychowania.</p>
-      </div>
     </div>
   </section>
 
@@ -4243,7 +4231,7 @@
       showCurrentLightbox();
     }
 
-    function openLightboxFromParent(cardElem) {
+    function openLightboxFromParent(cardElem, idx = 0) {
       if (!cardElem) return;
       let photos = [];
       try {
@@ -4257,7 +4245,7 @@
         if (img) photos = [{ src: img.src, title: name }];
       }
       currentGalleryList = photos;
-      currentGalleryIdx = 0;
+      currentGalleryIdx = idx;
       showCurrentLightbox();
     }
 
